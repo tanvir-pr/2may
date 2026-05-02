@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      function MyForm() {
+        const [name, setName] = React.useState("");
+        const [age, setAge] = React.useState("");
+        const [result, setResult] = React.useState("");    
+        return (
+          <>  
+            <form onSubmit={(e) => {e.preventDefault(); setResult(name+" "+age);}}>
+              Name:<input type="text" onChange = {(e) => setName(e.target.value)} /><br />
+              Age:<input type="text" onChange = {(e) => setAge(e.target.value)} /><br />
+              <button>Send</button>
+            </form>
+            <p>{result}</p>
+          </>
+        )
+      }
+      ReactDOM.createRoot(document.getElementById('root')).render(<MyForm />);
+    </script>    
+  </body>
+</html>

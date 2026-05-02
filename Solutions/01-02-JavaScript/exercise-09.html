@@ -1,0 +1,16 @@
+<html>
+<head>
+    <title>Button Clicker</title>
+</head>
+<body>
+    <script type="text/javascript">
+    var clicks = 0;
+    function hello() {
+        clicks += 1;
+        document.getElementById("clicks").innerHTML = clicks;
+    };
+    </script>
+    <p>Clicks: <a id="clicks">0</a></p>
+    <button type="button" onclick="hello()">Click me</button>
+</body>
+</html>

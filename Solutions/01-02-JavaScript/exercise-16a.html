@@ -1,0 +1,19 @@
+<script type="text/javascript">
+    // Function to fetch user data with a Promise
+    function fetchData() {
+        return new Promise((resolve, reject) => {
+            if (true) 
+                resolve("Task completed successfully!");
+            else
+                reject("Task failed");
+         });
+    }
+    window.onload = () => {
+        document.write("Hello1<br>");
+        fetchData()
+            .then((a) => a+" Hello world!")
+            .then((b) => document.write("Success: ", b))
+            .catch((error) => document.write("Error:", error));
+        document.write("Hello2<br>");
+    }
+</script>

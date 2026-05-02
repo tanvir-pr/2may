@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+	<style>
+		table, th, td {
+		border: 3px solid blue;
+		border-collapse: collapse;
+		}
+	</style>
+  </head>
+  <body>
+	<div id="root"></div>
+	<script type="text/babel">
+		const myelement = (
+		  <table>
+			<tr>
+			  <th>Name</th>
+			</tr>
+			<tr>
+			  <td>John</td>
+			</tr>
+			<tr>
+			  <td>Elsa</td>
+			</tr>
+		  </table>
+		);
+		ReactDOM.render(myelement, document.getElementById('root'));
+	</script>	
+  </body>
+</html>

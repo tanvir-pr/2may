@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+	<div id="root1"></div>
+	<div id="root2"></div>
+	<div id="root3"></div>
+	<div id="root4"></div>
+	<script type="text/babel">
+		function Car() {
+		  return <h2>Hi, I am a Car!</h2>;
+		}
+		const root1 = ReactDOM.createRoot(document.getElementById('root1'));
+		root1.render(<Car />);
+
+		function Car2(props) {
+		  return <h2>I am a {props.color} Car2!</h2>;
+		}
+		const root2 = ReactDOM.createRoot(document.getElementById('root2'));
+		root2.render(<Car2 color="red"/>);	
+
+		function Car3() {
+		  return <h2>I am a Car3!</h2>;
+		}
+		function Garage() {
+		  return (
+			<>
+			  <h1>Who lives in my Garage?</h1>
+			  <Car3 />
+			</>
+		  );
+		}
+		const root3 = ReactDOM.createRoot(document.getElementById('root3'));
+		root3.render(<Garage />);
+		
+		class Car4 extends React.Component {
+		  render() {
+			return <h2>Hi, I am a Car4!</h2>;
+		  }
+		}
+		const root4 = ReactDOM.createRoot(document.getElementById('root4'));
+		root4.render(<Car4 />);
+	</script>
+	
+  </body>
+</html>

@@ -1,0 +1,13 @@
+<script>
+    async function myFunction() {   // Create a promise
+        return "Hello";
+    }
+    async function run() {
+        let value = await myFunction();
+        myDisplayer(value);
+    }
+    run();
+    function myDisplayer(some) {
+        document.write(some+"<br>");
+    }
+</script>

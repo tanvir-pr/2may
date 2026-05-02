@@ -1,0 +1,30 @@
+<script type="text/javascript">
+    function stepOne(value, callback) {
+        setTimeout(() => {
+            document.write(value);
+            callback();
+        }, 1000);
+    }
+    function stepTwo(value, callback) {
+        setTimeout(() => {
+            document.write(value);
+            callback();
+        }, 1000);
+    }
+    function stepThree(value, callback) {
+        setTimeout(() => {
+            document.write(value);
+            callback();
+        }, 1000);
+    }
+    // Run the functions sequentially with callbacks
+    stepOne(1, () => {
+        stepTwo(2, () => {
+            stepThree(3, () => {
+                setTimeout(() => {
+                    document.write("All steps completed.");
+                }, 1000);        
+            });
+        });
+    });
+</script>

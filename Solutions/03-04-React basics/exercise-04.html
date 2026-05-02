@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root1"></div>
+    <div id="root2"></div>
+    <script type="text/babel">
+      function Football1() {
+        const shoot = () => {
+          alert("Great Shot!");
+        }
+        return <button onClick={shoot}>Take the shot!</button>;
+      }
+      const root1 = ReactDOM.createRoot(document.getElementById('root1'));
+      root1.render(<Football1 />);
+
+      function Football2() {
+        const shoot = (a) => {
+          alert(a);
+        }
+        return <button onClick={() => shoot("Goal!")}>Take the shot!</button>;
+      }
+      const root2 = ReactDOM.createRoot(document.getElementById('root2'));
+      root2.render(<Football2 />);
+    </script>
+  </body>
+</html>

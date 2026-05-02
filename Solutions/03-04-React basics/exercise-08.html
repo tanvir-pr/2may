@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root1"></div>
+    <div id="root2"></div>
+    <div id="root3"></div>
+    <div id="root4"></div>
+    <script type="text/babel">
+      function Conditional1() {
+        const cond = true;
+        if (cond)
+          return <h1>Hello React-1</h1>;
+        return <h1>Hello React-2</h1>;
+      }
+      ReactDOM.createRoot(document.getElementById('root1')).render(<Conditional1 />);
+
+      function Conditional2() {
+        const cond = true;
+        return (
+          <>
+            {cond && <h1>Hello React-3</h1>}
+            {!cond && <h1>Hello React-4</h1>}
+          </ >
+        );
+      }
+      ReactDOM.createRoot(document.getElementById('root2')).render(<Conditional2 />);
+
+      function Conditional3() {
+        const cond = true;
+        return (
+          <>
+            { cond ? <h1>Hello React-5</h1> : <h1>Hello React-6</h1> }
+          </ >
+        );
+      }
+      ReactDOM.createRoot(document.getElementById('root3')).render(<Conditional3 />);
+
+      function Conditional4() {
+        const cond = true;
+        let message;
+        if (cond)
+          message = <h1>Hello React-7</h1>;
+        else
+          message = <h1>Hello React-8</h1>;
+        return message;
+      }
+      ReactDOM.createRoot(document.getElementById('root4')).render(<Conditional4 />);
+    </script>    
+  </body>
+</html>

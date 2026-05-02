@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>JavaScript basics</title>
+	<script type="text/javascript">
+		a = "test";
+		function message() {
+			alert("Message after page load: " + a);
+		}
+		function display_prompt() {
+			var name = prompt("Type your name","Anonymous")
+			if (name != null && name != "")
+				document.write("Hello " + name + "!")
+		}
+	</script>
+</head>
+<body onload="message()">
+	<input type="button" onclick="display_prompt()" value="Button">
+</body>
+</html>

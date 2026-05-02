@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>JavaScript basic</title>
+	<script type="text/javascript">
+		var examinees = new Array(
+				new Array("Harold Acton","15 December","8:45","GAMF 4/8"),
+				new Array("Henry Green","5 January","13:30","GAMF 4/109"),
+				new Array("Stephen Fry","10 January","11:45","GAMF 4/108"),
+				new Array("Royston Ellis","12 January","10:45","GAMF 4/110"),
+				new Array("Francis Penrose","3 January","12:30","GAMF 4/113"),	
+				new Array("Thomas Paine","7 January","12:15","GAMF 4/113"),	
+				new Array("William Painter","17 December","10:15","GAMF 4/111")	
+			)
+		
+		function typing(){
+			var writtenexam = document.getElementById('writtenexam');
+			writtenexam.style.display = 'none';
+			var name1 = document.getElementById('name1');
+			var list1 = document.getElementById('list1');
+			var str = '';
+			if (name1.value.length>0) 
+				for (i=0; i<examinees.length; i++) {
+					var exname = examinees[i][0];
+					if (exname.indexOf(name1.value) != -1) 
+						str += '<option value="o' + i + '">' + exname + '<'+ '/option>\n';
+				}
+			list1.innerHTML = str;
+		}
+
+		function choose(){
+			var name1 = list1.options[list1.selectedIndex].text;
+			for (i = 0; i < examinees.length; i++) 
+				if (examinees[i][0] == name1) 
+					break;
+			var idate = document.getElementById('idate');
+			idate.innerHTML = examinees[i][1] + " " + examinees[i][2];
+			var ivenue = document.getElementById('ivenue');
+			ivenue.innerHTML = examinees[i][3];
+			var writtenexam = document.getElementById('writtenexam');
+			writtenexam.style.display = 'block';
+		}
+	</script>
+</head>
+<body>
+	<p>Enter a few letters of the name (anywhere within the name), <br />then select one from the list</p>
+	Name:<br /><input type="text" id="name1" onKeyUp="typing();"></input>
+	<br />
+	<select size="10" id="list1" onChange="choose();">
+	</select>
+	<div id="writtenexam" style="display: none">
+		<h2>Written exam</h2>
+		<p>
+			Date: <span id="idate"></span><br>
+			Venue: <span id="ivenue"></span>
+		</p>
+	</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root1"></div>
+    <div id="root2"></div>
+    <script type="text/babel">
+      const initialValue = React.useState;
+      function Example() {
+        const [count, setCount] = initialValue(0);
+	React.useEffect(() => {
+ 		setCount(c => c + 1);
+		// VAGY: setCount(count + 1);
+	}, []);
+        return <p>{count}</p>;
+      }
+      const root1 = ReactDOM.createRoot(document.getElementById('root1'));
+      root1.render(<Example />);
+    </script>
+  </body>
+</html>

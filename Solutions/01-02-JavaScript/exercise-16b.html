@@ -1,0 +1,31 @@
+<script>
+    function step1() {
+        document.write("X<br>");
+        return Promise.resolve("A");
+    }
+    function step2(value) {
+        document.write("Y<br>");
+        return Promise.resolve(value + "B");
+    }
+    function step3(value) {
+        document.write("Z<br>");
+        return Promise.resolve(value + "C");
+    }
+    window.onload = () => {
+        document.write("Hello1<br>");
+        step1()
+        .then((value) => {
+            return step2(value);
+        })
+        .then((value) => {
+            return step3(value);
+        })
+        .then((value) => {
+            myDisplayer(value);
+        });
+        document.write("Hello2<br>");
+    }
+    function myDisplayer(some) {
+        document.write(some+"<br>");
+    }
+</script>

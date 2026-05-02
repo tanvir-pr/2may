@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3rd exercise</title>
+    <meta charset="utf-8">
+    <script type="text/javascript" src="exercise3.js">
+    </script>
+    <script type="text/javascript">
+        var objects = [];
+        objects.push(new UniversityEmployee('John Smith', 'Budapest', 450000));
+        objects.push(new Teacher('Kate Brown', 'Kecskemét', 500000, 'Informatics'));
+        objects.push(new Teacher('Tom Green', 'Szeged', 475000,'Mechanics'));
+        console.log(objects);
+    </script>
+</head>
+<body>
+    <table border="1">
+        <caption>Initial table</caption>
+        <tr><th>Name</th><th>Address</th><th>Salary</th><th>Department</th><th>Courses</th></tr>
+        <script type="text/javascript">
+        document.write("<tr><td>"+objects[0].name+"</td><td>"+objects[0].address+"</td><td>"+objects[0].salary+"</td><td>---</td><td>---</td></tr>");
+        document.write("<tr><td>"+objects[1].name+"</td><td>"+objects[1].address+"</td><td>"+objects[1].salary+"</td><td>"+objects[1].department+"</td><td>"+objects[1].numberCourses()+": "+objects[1].courses+"</td></tr>");
+        document.write("<tr><td>"+objects[2].name+"</td><td>"+objects[2].address+"</td><td>"+objects[2].salary+"</td><td>"+objects[2].department+"</td><td>"+objects[2].numberCourses()+": "+objects[2].courses+"</td></tr>");
+        </script>
+    </table>
+    <script type="text/javascript">
+        objects[0].salaryModify(50000);
+        objects[2].salaryModify(25000);
+        objects[1].course("Programming 1");objects[1].course("Programming 2");objects[1].tantargy("Visual programming");
+        objects[2].course("Web-programming I");objects[2].course("Web-programming II");
+    </script>
+    <br>
+    <table border="1">
+        <caption>Table after modification</caption>
+        <tr><th>Name</th><th>Address</th><th>Salary</th><th>Department</th><th>Courses</th></tr>
+        <script type="text/javascript">
+        document.write("<tr><td>"+objects[0].name+"</td><td>"+objects[0].address+"</td><td>"+objects[0].salary+"</td><td>---</td><td>---</td></tr>");
+        document.write("<tr><td>"+objects[1].name+"</td><td>"+objects[1].address+"</td><td>"+objects[1].salary+"</td><td>"+objects[1].department+"</td><td>"+objects[1].numberCourses()+": "+objects[1].courses+"</td></tr>");
+        document.write("<tr><td>"+objects[2].name+"</td><td>"+objects[2].address+"</td><td>"+objects[2].salary+"</td><td>"+objects[2].department+"</td><td>"+objects[2].numberCourses()+": "+objects[2].courses+"</td></tr>");
+        </script>
+    </table>
+</body>
+</html>

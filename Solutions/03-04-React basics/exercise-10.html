@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">  
+  <head>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+        function Comp2(vars) {
+            return (
+                <>
+                    <p>{vars.color} Comp2</p>
+                    <button onClick={() => {vars.setCol("red");}}>Click</button>
+                </>
+            );
+        }
+        function Comp1() {
+            const [color, setColor] = React.useState("blue");
+            return (
+                <>
+                    <p>{color} Comp1</p>
+                    <Comp2 color={color} setCol={setColor}/>
+                </>
+            );
+        }
+        ReactDOM.createRoot(document.getElementById('root')).render(<Comp1 />);
+    </script>
+  </body>
+</html>

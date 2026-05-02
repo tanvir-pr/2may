@@ -1,0 +1,13 @@
+<script type="text/javascript">
+    function myDisplayer(some) {
+        document.write(some);
+    }
+    function sum(num1, num2, myCallback) {
+        myCallback(num1 + num2);
+    }
+    window.onload = function() {
+        document.writeln("Hello1<br>");	
+        sum(5, 5, myDisplayer);
+        document.writeln("<br>Hello2<br>");	
+    }
+</script>

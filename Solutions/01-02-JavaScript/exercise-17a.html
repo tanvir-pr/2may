@@ -1,0 +1,10 @@
+<script>
+    async function myFunction() {   // Create a promise
+        return "Hello";
+    }
+    // Handle promise result:
+    myFunction().then((value) => {myDisplayer(value);});
+    function myDisplayer(some) {
+        document.write(some+"<br>");
+    }
+</script>

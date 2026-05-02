@@ -1,0 +1,24 @@
+<!DOCTYPE HTML>
+<html>
+   <head>
+      <style>
+         #test {width: 100px; height:100px; margin: 0px auto;}
+      </style>
+      <script type="text/javascript">
+         function drawShape(){
+            var canvas = document.getElementById('mycanvas'); // Get the canvas element using the DOM
+            if (canvas.getContext){ // Make sure we don't execute when canvas isn't supported
+               var ctx = canvas.getContext('2d'); // use getContext to use the canvas for drawing
+               ctx.fillRect(25,25,100,100); // Draw shapes
+               ctx.clearRect(45,45,60,60);
+               ctx.strokeRect(50,50,50,50);
+            }
+            else 
+               alert('Your browser doesn\'t support Canvas.');
+         }
+      </script>
+   </head>
+   <body id="test" onload="drawShape();">
+      <canvas id="mycanvas"></canvas>
+   </body>
+</html>

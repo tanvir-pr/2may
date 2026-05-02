@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>exercise</title>
+  <script type="text/javascript">
+	function add() {
+		this.paragraph2 = document.createElement("p");
+		this.paragraph2.innerHTML="Paragraph2";
+		document.body.appendChild(this.paragraph2);
+		this.list1=document.createElement("ul");
+		document.body.appendChild(this.list1);
+		this.elem=document.createElement("li");
+		this.elem.innerHTML="elem1";
+		this.list1.appendChild(this.elem);
+		this.elem=document.createElement("li");
+		this.elem.innerHTML="elem2";
+		this.list1.appendChild(this.elem);
+	}
+	window.onload = function() {
+		add();
+	};
+  </script>
+</head>
+<body>
+  <p>
+    Paragraph1
+  </p>
+</body>
+</html>

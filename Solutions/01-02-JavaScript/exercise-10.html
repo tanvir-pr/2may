@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>JavaScript basic</title>
+	<script type="text/javascript">
+		function formCheck() {
+			document.getElementById('postsend').disabled = (document.getElementById('text1').value.length < 10) || (document.getElementById('name1').value.length < 3)
+		}
+
+		function init() {
+			document.getElementById('postsend').disabled = true;
+			document.getElementById('text1').addEventListener('keydown', formCheck);
+			document.getElementById('name1').addEventListener('keydown', formCheck);
+		}
+	</script>
+</head>
+<body onload="init()">
+	<h2>New post</h2>
+	<label for="text1"><strong>Text</strong> (required, minimum 10 characters):</label>
+	<textarea id="text1" name="text1"></textarea><br>
+	<label for="name1"><strong>Name</strong> (required, minimum 3 characters):</label>
+	<input id="name1" name="name1" type="text" size="20"><br>
+	<p></p>
+	<button name="postsend" id="postsend" type="submit">Send</button></body>
+</html>

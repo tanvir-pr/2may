@@ -1,0 +1,15 @@
+<script type="text/javascript">
+    function myDisplayer(some) {
+        document.write(some);
+    }
+    function sum(num1, num2, myCallback) {
+        setTimeout(() => {
+            myCallback(num1 + num2);
+        }, 0);
+    }
+    window.onload = function() {
+        document.writeln("Hello1<br>");	
+        sum(5, 5, myDisplayer);
+        document.writeln("Hello2<br>");	
+    }
+</script>

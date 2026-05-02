@@ -1,0 +1,28 @@
+<script>
+    function step1() {
+        document.write("X<br>");
+        return Promise.resolve("A");
+    }
+    function step2(value) {
+        document.write("Y<br>");
+        return Promise.resolve(value + "B");
+    }
+    function step3(value) {
+        document.write("Z<br>");
+        return Promise.resolve(value + "C");
+    }
+    window.onload = () => {
+        document.write("Hello1<br>");
+        async function run() {
+            let v1 = await step1();
+            let v2 = await step2(v1);
+            let v3 = await step3(v2);
+            myDisplayer(v3);
+        }
+        run();
+        document.write("Hello2<br>");
+    }
+    function myDisplayer(some) {
+        document.write(some+"<br>");
+    }
+</script>

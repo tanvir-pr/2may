@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+	<style>
+		.myclass {color: blue;}
+	</style>	
+  </head>
+  <body>
+	<div id="root1"></div>
+	<div id="root3"></div>
+	<div id="root4"></div>
+	<div id="root5"></div>
+	<div id="root6"></div>
+	<script type="text/babel">
+		const a = 20;
+		const myElement1 = <h1>React is {5 + 5} times better with JSX, a = {a} </h1>;
+		const root1 = ReactDOM.createRoot(document.getElementById('root1'));
+		root1.render(myElement1);
+
+		const myElement3 = (
+		  <div>
+			<p>I am a paragraph.</p>
+			<p>I am a paragraph too.</p>
+		  </div>
+		);
+		const root3 = ReactDOM.createRoot(document.getElementById('root3'));
+		root3.render(myElement3);
+
+		const myElement4 = (
+		  <>
+			<p>I am a paragraph.</p>
+			<p>I am a paragraph too.</p>
+		  </>
+		);
+		const root4 = ReactDOM.createRoot(document.getElementById('root4'));
+		root4.render(myElement4);
+
+		const myElement5 = <input type="text" />;
+		const root5 = ReactDOM.createRoot(document.getElementById('root5'));
+		root5.render(myElement5);
+		
+		const myElement6 = <h1 className="myclass">Hello World</h1>;
+		const root6 = ReactDOM.createRoot(document.getElementById('root6'));
+		root6.render(myElement6);
+	</script>
+  </body>
+</html>
